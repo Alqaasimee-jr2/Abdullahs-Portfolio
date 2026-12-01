@@ -97,7 +97,7 @@ export default function Navbar({
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation">
+        <nav className="primary-nav" aria-label="Primary navigation">
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
@@ -166,6 +166,19 @@ export default function Navbar({
         </div>
       </div>
 
+      {/* Compact stacked sub-bar on narrow screens: keeps live Lagos time & CTA visible underneath with zero horizontal scroll */}
+      <div className="navbar-mobile-subbar">
+        <div className="container navbar-mobile-subbar-inner">
+          <span className="navbar-subbar-clock font-mono" suppressHydrationWarning>
+            {ambientStamp}
+          </span>
+          <Link href="/contact" className="navbar-subbar-cta">
+            <span>Work With Me</span>
+            <ArrowUpRightIcon size={12} />
+          </Link>
+        </div>
+      </div>
+
       <div
         id="mobile-nav-drawer"
         className={`mobile-nav-drawer${menuOpen ? " open" : ""}`}
@@ -185,6 +198,17 @@ export default function Navbar({
             </li>
           ))}
         </ul>
+        <div className="mobile-nav-footer">
+          <Link
+            href="/contact"
+            className="btn btn-primary"
+            style={{ width: "100%" }}
+            onClick={() => setMenuOpen(false)}
+          >
+            Work With Me
+            <ArrowUpRightIcon size={14} />
+          </Link>
+        </div>
       </div>
     </header>
   );

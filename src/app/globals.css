@@ -82,6 +82,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -95,6 +97,7 @@ body {
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 360ms ease, color 360ms ease;
 }
 
@@ -328,16 +331,19 @@ a:hover .icon-arrow {
 
 .navbar-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  height: 4.75rem;
+  gap: 0.65rem 1.25rem;
+  min-height: 4.75rem;
+  padding-block: 0.55rem;
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
+  min-width: 0;
 }
 
 .monogram-box {
@@ -368,6 +374,7 @@ a:hover .icon-arrow {
   display: flex;
   flex-direction: column;
   line-height: 1.22;
+  min-width: 0;
 }
 
 .brand-name {
@@ -489,6 +496,47 @@ a:hover .icon-arrow {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 500;
+}
+
+.mobile-nav-footer {
+  margin-top: 1rem;
+}
+
+.navbar-mobile-subbar {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+}
+
+.navbar-mobile-subbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding-block: 0.4rem;
+}
+
+.navbar-subbar-clock {
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.navbar-subbar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.navbar-subbar-cta:hover {
+  color: var(--accent-hover);
 }
 
 /* ---------- Museum-Poster 1st-Page Hero (Julius Guevarra) ---------- */
@@ -3154,7 +3202,23 @@ a:hover .icon-arrow {
   }
 }
 
+@media (max-width: 1080px) and (min-width: 769px) {
+  .primary-nav {
+    order: 3;
+    flex: 1 0 100%;
+    border-top: 1px solid var(--border);
+    padding-top: 0.45rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .primary-nav,
   .nav-links,
   .cmd-kbd {
     display: none;
@@ -3194,19 +3258,8 @@ a:hover .icon-arrow {
   }
 
   .filter-tabs {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 0.25rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .filter-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .filter-tab {
-    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
 
   .archive-row,
@@ -3318,9 +3371,36 @@ figcaption {
 }
 
 @media (max-width: 640px) {
+  .navbar-inner {
+    min-height: 3.75rem;
+    padding-block: 0.45rem;
+    gap: 0.5rem;
+  }
+
+  .brand-clock,
   .nav-cta-btn {
-    padding: 0.46rem 0.75rem;
-    font-size: 0.74rem;
+    display: none;
+  }
+
+  .navbar-mobile-subbar {
+    display: block;
+  }
+
+  .filter-tab {
+    padding: 0.44rem 0.74rem;
+    font-size: 0.76rem;
+  }
+
+  .point-portal-strip {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .point-portal-pill {
+    padding: 0.4rem 0.72rem;
+    font-size: 0.73rem;
   }
 
   .literary-grid {
@@ -3417,7 +3497,8 @@ figcaption {
   }
 
   .navbar-inner {
-    height: 4rem;
+    min-height: 3.55rem;
+    padding-block: 0.4rem;
     gap: 0.45rem;
   }
 
@@ -3571,21 +3652,15 @@ figcaption {
   }
 
   .point-portal-strip {
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.38rem;
     width: 100%;
-    padding-bottom: 0.35rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .point-portal-strip::-webkit-scrollbar {
-    display: none;
   }
 
   .point-portal-pill {
-    flex-shrink: 0;
+    padding: 0.38rem 0.68rem;
+    font-size: 0.7rem;
   }
 
   .archive-row,
