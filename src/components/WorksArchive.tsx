@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { PROJECTS, ProjectCategory } from "@/data/portfolio";
+import { PERSON, PROJECTS, ProjectCategory } from "@/data/portfolio";
 import { ArrowUpRightIcon, SearchIcon } from "./Icons";
 
 type FilterValue = "all" | ProjectCategory;
@@ -188,9 +188,19 @@ export default function WorksArchive() {
       <section className="point-hero" ref={stageRef} aria-labelledby="work-point-heading">
         <div className="container point-hero-inner">
           <div className="point-top-row">
-            <h1 className="point-wordmark" id="work-point-heading">
-              WORKS &amp; HOBBIES
-            </h1>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.7rem", minWidth: 0 }}>
+              <Image
+                src={PERSON.avatarImage}
+                alt={PERSON.avatarAlt}
+                width={32}
+                height={32}
+                className="footer-avatar"
+                style={{ width: "2rem", height: "2rem" }}
+              />
+              <h1 className="point-wordmark" id="work-point-heading">
+                WORKS &amp; HOBBIES
+              </h1>
+            </div>
             <span className="point-counter font-mono">
               {activePortal.index} / {activePortal.kind.toUpperCase()} —{" "}
               {activePortal.label.toUpperCase()}

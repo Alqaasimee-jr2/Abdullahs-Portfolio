@@ -120,8 +120,8 @@ export const PERSON = {
   responseSla: "Replies within 24 hours · Lagos (WAT / GMT+1)",
   availability:
     "Open to select systems contracts, AI product builds & founding/senior engineering collaborations",
-  avatarImage: "/images/avatar-aqf.webp",
-  avatarAlt: "Abdullah Qaasim-Falade — Creative Technologist & Founder of NIT7ER",
+  avatarImage: "/images/avatar-emblem.webp",
+  avatarAlt: "Abdullah Qaasim-Falade crescent emblem",
   studioImage: "/images/venture-studio.webp",
   studioAlt:
     "Contemporary Lagos creative technology studio with raw board-formed concrete walls, African mahogany workbench, architectural models, and tropical fiddle-leaf fig in golden-hour light",
